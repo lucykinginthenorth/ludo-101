@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ART } from '../lib/dealerArt.js'
 
 /* ---------- Gato Crupier compartido por los juegos de mesa ----------
-   mood: 'idle' | 'confident' (gana el gato) | 'nervous' (gota de sudor, le estás ganando)
+   mood: 'idle' | 'confident' (gana el gato) | 'nervous' (gota de sudor, le estás ganando) | 'wet' (empapado y molesto)
    throwKey: al cambiar, ambas manos lanzan cartas (póker)
    slamKey:  al cambiar, la mano derecha golpea la mesa 3 veces (piedra, papel o tijera) */
 const layer = 'pointer-events-none absolute inset-0 h-full w-full'
@@ -29,8 +29,9 @@ export function useBlink() {
 
 /* compact: para franjas bajas; escala la escena por altura para que se vea la cabeza completa */
 export default function DealerScene({ mood = 'idle', blink = false, throwKey = 0, slamKey = 0, cards = true, compact = false, children }) {
-  const eyes = mood === 'confident' ? ART.eyes.happy : mood === 'nervous' ? ART.eyes.wide : blink ? ART.eyes.closed : ART.eyes.open
-  const mouth = mood === 'confident' ? ART.mouth.smile : mood === 'nervous' ? ART.mouth.nervous : ART.mouth.neutral
+  const wet = mood === 'wet'
+  const eyes = wet ? ART.eyes.closed : mood === 'confident' ? ART.eyes.happy : mood === 'nervous' ? ART.eyes.wide : blink ? ART.eyes.closed : ART.eyes.open
+  const mouth = wet ? ART.mouth.nervous : mood === 'confident' ? ART.mouth.smile : mood === 'nervous' ? ART.mouth.nervous : ART.mouth.neutral
   const rightAnim = slamKey ? 'animate-slam' : throwKey ? 'animate-throw-r' : ''
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#0b0628]">
@@ -60,6 +61,7 @@ export default function DealerScene({ mood = 'idle', blink = false, throwKey = 0
           <img src={ART.head} alt="" draggable={false} className={layer} style={pix} />
           <img src={eyes} alt="" draggable={false} className={layer} style={pix} />
           <img src={mouth} alt="" draggable={false} className={layer} style={pix} />
+          {wet && <img src={ART.wet} alt="" draggable={false} className={layer} style={pix} />}
           {mood === 'nervous' && <img src={ART.sweat} alt="" draggable={false} className={`${layer} animate-sweat`} style={pix} />}
         </div>
 

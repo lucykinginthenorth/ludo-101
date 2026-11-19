@@ -267,6 +267,22 @@ function sweat() {
   return c
 }
 
+/* Empapado y molesto: cejas fruncidas y gotas de agua sobre la cara */
+function wet() {
+  const c = canvas(W, H)
+  line(c, 47, 42, 56, 45, DARK)
+  line(c, 47, 43, 56, 46, DARK)
+  line(c, 64, 45, 73, 42, DARK)
+  line(c, 64, 46, 73, 43, DARK)
+  for (const [x, y] of [[44, 49], [75, 50], [58, 57], [66, 38], [49, 39], [71, 53], [56, 41], [41, 41]]) {
+    fillRect(c, x, y, 2, 3, '#7fd4ff')
+    px(c, x, y, '#ffffff')
+    px(c, x + 1, y + 2, '#3b9ee8')
+  }
+  for (const [x, y] of [[46, 55], [74, 56], [60, 60]]) fillRect(c, x, y, 1, 4, '#7fd4ff')
+  return c
+}
+
 export const ART = {
   bg: toURI(buildBg()),
   table: toURI(buildTable()),
@@ -277,4 +293,5 @@ export const ART = {
   eyes: { open: toURI(eyes('open')), wide: toURI(eyes('wide')), closed: toURI(eyes('closed')), happy: toURI(eyes('happy')) },
   mouth: { neutral: toURI(mouth('neutral')), smile: toURI(mouth('smile')), nervous: toURI(mouth('nervous')) },
   sweat: toURI(sweat()),
+  wet: toURI(wet()),
 }

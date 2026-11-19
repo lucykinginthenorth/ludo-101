@@ -3,6 +3,7 @@ import { GAMES } from '../games.js'
 import { useCoins } from '../store.jsx'
 import CoinPill from './CoinPill.jsx'
 import { RPS } from '../lib/rpsArt.js'
+import { GUN } from '../lib/gunArt.js'
 import { isMuted, setMuted, sfx } from '../lib/sfx.js'
 
 const SLOT = 112 // ancho de icono (96) + separación (16)
@@ -103,15 +104,10 @@ function CoverWitch() {
 
 function CoverWatergun() {
   return (
-    <svg viewBox="0 0 32 32" className="h-full w-full" style={px}>
-      <rect width="32" height="32" fill="#4cc9f0" />
-      <rect x="5" y="11" width="18" height="7" fill="#ff5ca8" />
-      <rect x="23" y="12" width="5" height="3" fill="#ffd23f" />
-      <rect x="8" y="18" width="6" height="9" fill="#ff5ca8" />
-      <rect x="14" y="18" width="2" height="4" fill="#1a1030" />
-      <circle cx="16" cy="14.5" r="3" fill="#ffd23f" />
-      <rect x="28" y="13" width="1" height="1" fill="#fff" /><rect x="29" y="15" width="1" height="1" fill="#fff" /><rect x="30" y="12" width="1" height="1" fill="#fff" />
-    </svg>
+    <div className="relative h-full w-full overflow-hidden bg-[#4cc9f0]" style={{ backgroundImage: 'radial-gradient(#ffffff55 1px, transparent 1.5px)', backgroundSize: '6px 6px' }}>
+      <img src={GUN} alt="" className="absolute top-1/2 left-1/2 w-[92%] -translate-x-1/2 -translate-y-1/2 -rotate-12" style={pixImg} />
+      <span className="absolute top-[18%] right-[8%] h-1.5 w-1.5 bg-white" /><span className="absolute top-[34%] right-[3%] h-1 w-1 bg-white" /><span className="absolute top-[8%] right-[22%] h-1 w-1 bg-white" />
+    </div>
   )
 }
 

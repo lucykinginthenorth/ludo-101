@@ -3,8 +3,9 @@ import Menu from './components/Menu.jsx'
 import Poker from './games/Poker.jsx'
 import Rps from './games/Rps.jsx'
 import Roulette from './games/Roulette.jsx'
+import Watergun from './games/Watergun.jsx'
 
-const SCREENS = { poker: Poker, ppt: Rps, ruleta: Roulette }
+const SCREENS = { poker: Poker, ppt: Rps, ruleta: Roulette, watergun: Watergun }
 
 export default function App() {
   const [screen, setScreen] = useState('menu')
