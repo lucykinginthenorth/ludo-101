@@ -393,7 +393,7 @@ export default function Watergun({ onExit }) {
       )}
 
       {/* ===== Mitad inferior: tapete ===== */}
-      <section className="relative flex min-h-0 flex-1 flex-col justify-between gap-2 overflow-hidden px-3 pt-2 pb-3" style={FELT}>
+      <section className={`relative flex min-h-0 flex-1 flex-col justify-between gap-2 overflow-hidden px-3 pt-2 pb-3 ${G.load || G.phase === 'over' || G.confirm ? 'pointer-events-none' : ''}`} style={FELT}>
         {/* Tus vidas */}
         <div className="relative z-10 flex items-center gap-2">
           <div className="flex items-center gap-1.5 rounded-md border-2 border-black bg-[#101820] px-1.5 py-1">
@@ -411,7 +411,7 @@ export default function Watergun({ onExit }) {
         <div className="relative z-10 text-center">
           <p key={status} className="animate-pop-in font-pixel text-[18px] leading-none font-bold text-[#27e3ff]" style={OUT}>{status}</p>
           <p className="mt-1.5 min-h-[10px] font-pixel text-[9px] font-bold" style={{ color: peek ? (peek === 'real' ? '#ff9aa8' : '#9be0ff') : '#ffffffcc', ...(peek ? OUT : {}) }}>
-            {peek ? `LA RECÁMARA ES: ${peek === 'real' ? 'REAL (AGUA)' : 'VACÍA (AIRE)'}` : G.mag.length ? `CARGAS EN EL TAMBOR: ${G.mag.length}` : ''}
+            {peek ? `LA RECÁMARA ES: ${peek === 'real' ? 'REAL (AGUA)' : 'VACÍA (AIRE)'}` : G.mag.length ? `CARGAS REALES: ${G.mag.filter((x) => x === 'real').length}/${G.mag.length}` : ''}
           </p>
         </div>
 
@@ -461,23 +461,34 @@ export default function Watergun({ onExit }) {
           )}
         </div>
 
-        {/* Carga del cargador */}
+        {/* Carga del cargador: cartel opaco que tapa por completo el tablero */}
         {G.load && (
-          <div className="animate-pop-in absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#0b0720e6] px-4 text-center">
-            <p className="font-pixel text-[13px] font-bold text-[#ffd23f]" style={OUT}>CARGADOR</p>
-            <div className={`flex min-h-[34px] items-end gap-1.5 ${G.load.mixing ? 'animate-shake-x' : ''}`}>
-              {[...Array(G.load.real).fill(true), ...Array(G.load.blank).fill(false)].map((r, i) => (
-                <Shell key={i} i={i} real={r} hidden={G.load.mixing} />
-              ))}
-            </div>
-            <p className="font-pixel text-[11px] leading-snug font-bold text-white">
-              {G.load.mixing ? 'MEZCLANDO...' : (
+          <div className="pointer-events-auto absolute inset-0 z-50 flex items-center justify-center bg-[#0b0720] px-4" style={{ position: 'absolute', inset: 0, zIndex: 50, background: '#0b0720', pointerEvents: 'auto' }}>
+            <div className="animate-pop-in w-full max-w-[19rem] rounded-xl border-4 border-black bg-[#2b1d5c] p-4 text-center shadow-[0_6px_0_#000]">
+              <p className="font-pixel text-[13px] font-bold text-[#ffd23f]" style={OUT}>CARGADOR</p>
+              <div className={`mt-3 flex min-h-[38px] items-end justify-center gap-1.5 rounded-lg border-2 border-black bg-[#101820] px-2 py-2 ${G.load.mixing ? 'animate-shake-x' : ''}`}>
+                {[...Array(G.load.real).fill(true), ...Array(G.load.blank).fill(false)].map((r, i) => (
+                  <Shell key={i} i={i} real={r} hidden={G.load.mixing} />
+                ))}
+              </div>
+              {G.load.mixing ? (
+                <p className="mt-3 font-pixel text-[12px] font-bold text-white">MEZCLANDO...</p>
+              ) : (
                 <>
-                  ENTRAN <span className="text-[#ff9aa8]">{G.load.real} {G.load.real === 1 ? 'REAL' : 'REALES'}</span> Y{' '}
-                  <span className="text-[#9be0ff]">{G.load.blank} {G.load.blank === 1 ? 'VACÍA' : 'VACÍAS'}</span>
+                  <p className="mt-3 font-pixel text-[10px] font-bold text-white">ENTRAN</p>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <div className="rounded-lg border-[3px] border-black bg-[#e63a4a] py-2 font-pixel font-bold text-white">
+                      <div className="text-[22px] leading-none">{G.load.real}</div>
+                      <div className="mt-1 text-[9px]">{G.load.real === 1 ? 'REAL' : 'REALES'}</div>
+                    </div>
+                    <div className="rounded-lg border-[3px] border-black bg-[#2b7de0] py-2 font-pixel font-bold text-white">
+                      <div className="text-[22px] leading-none">{G.load.blank}</div>
+                      <div className="mt-1 text-[9px]">{G.load.blank === 1 ? 'VACÍA' : 'VACÍAS'}</div>
+                    </div>
+                  </div>
                 </>
               )}
-            </p>
+            </div>
           </div>
         )}
       </section>
@@ -491,16 +502,16 @@ export default function Watergun({ onExit }) {
 
       {/* Aviso al abandonar a mitad de partida */}
       {G.confirm && G.phase !== 'over' && (
-        <div className="absolute inset-0 z-[60] flex items-center justify-center bg-[#0b0720e6] p-6">
-          <div className="animate-pop-in w-full max-w-xs rounded-2xl border-4 border-[#1b0b3a] bg-[#2b1d5c] p-5 text-center shadow-[0_8px_0_#1b0b3a]">
+        <div className="pointer-events-auto absolute inset-0 z-[60] flex items-center justify-center bg-[#0b0720f5] p-6" style={{ position: 'absolute', inset: 0, zIndex: 60, background: '#0b0720f5', pointerEvents: 'auto' }}>
+          <div className="animate-pop-in w-full max-w-xs rounded-2xl border-4 border-black bg-[#2b1d5c] p-5 text-center shadow-[0_8px_0_#000]">
             <p className="font-pixel text-base text-[#ffd23f] text-outline">¿ABANDONAR?</p>
             <p className="mt-3 text-sm text-white/80">Salir a mitad de la partida cuenta como derrota.</p>
             <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#1b0b3a] p-3 font-pixel text-2xl text-[#ff6b81]">
               <PixelCoin className="h-7 w-7" />−{Math.min(20, coins)}
             </div>
-            <div className="mt-5 flex gap-3">
-              <button onClick={leave} className="pixel-btn flex-1 rounded-xl border-2 border-[#1b0b3a] bg-white py-3 font-pixel text-[10px] text-[#1b0b3a]">SALIR</button>
-              <button onClick={() => { G.confirm = false; force() }} className="pixel-btn flex-1 rounded-xl border-2 border-[#1b0b3a] bg-[#80ed99] py-3 font-pixel text-[10px] text-[#1b0b3a]">SEGUIR</button>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <button type="button" onClick={leave} className="pixel-btn pointer-events-auto relative z-10 rounded-xl border-[3px] border-black bg-[#d6283f] py-3 font-pixel text-[11px] font-bold !text-white" style={{ background: '#d6283f', color: '#fff', zIndex: 10 }}>SALIR</button>
+              <button type="button" onClick={() => { G.confirm = false; force() }} className="pixel-btn pointer-events-auto relative z-10 rounded-xl border-[3px] border-black bg-[#80ed99] py-3 font-pixel text-[11px] font-bold !text-black" style={{ background: '#80ed99', color: '#000', zIndex: 10 }}>SEGUIR</button>
             </div>
           </div>
         </div>
@@ -508,18 +519,18 @@ export default function Watergun({ onExit }) {
 
       {/* Fin de la partida */}
       {G.phase === 'over' && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-[#0b0720cc] p-6">
+        <div className="pointer-events-auto absolute inset-0 z-50 flex items-center justify-center bg-[#0b0720f5] p-6" style={{ position: 'absolute', inset: 0, zIndex: 50, background: '#0b0720f5', pointerEvents: 'auto' }}>
           {G.result === 'win' && <CoinRain />}
-          <div className="animate-pop-in relative w-full max-w-xs rounded-2xl border-4 border-[#1b0b3a] bg-[#2b1d5c] p-5 text-center shadow-[0_8px_0_#1b0b3a]">
+          <div className="animate-pop-in relative z-10 w-full max-w-xs rounded-2xl border-4 border-black bg-[#2b1d5c] p-5 text-center shadow-[0_8px_0_#000]">
             <p className={`font-pixel text-lg text-outline ${G.result === 'win' ? 'text-[#80ed99]' : 'text-[#ff5ca8]'}`}>{G.result === 'win' ? '¡GANASTE!' : 'PERDISTE'}</p>
             <p className="mt-3 text-sm text-white/80">{G.result === 'win' ? 'Empapaste al Gato Crupier.' : 'El Gato te dejó empapado.'}</p>
             <div className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#1b0b3a] p-3 font-pixel text-2xl" style={{ color: G.result === 'win' ? '#ffd23f' : '#ff6b81' }}>
               <PixelCoin className="h-7 w-7" />
               {G.result === 'win' ? `+${G.reward}` : `−${G.reward}`}
             </div>
-            <div className="mt-5 flex gap-3">
-              <button onClick={onExit} className="pixel-btn flex-1 rounded-xl border-2 border-[#1b0b3a] bg-white py-3 font-pixel text-[10px] text-[#1b0b3a]">MENÚ</button>
-              <button onClick={begin} className="pixel-btn flex-1 rounded-xl border-2 border-[#1b0b3a] bg-[#80ed99] py-3 font-pixel text-[10px] text-[#1b0b3a]">REVANCHA</button>
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <button type="button" onClick={onExit} className="pixel-btn pointer-events-auto relative z-10 rounded-xl border-[3px] border-black bg-[#d6283f] py-3 font-pixel text-[11px] font-bold !text-white" style={{ background: '#d6283f', color: '#fff', zIndex: 10 }}>MENÚ</button>
+              <button type="button" onClick={begin} className="pixel-btn pointer-events-auto relative z-10 rounded-xl border-[3px] border-black bg-[#80ed99] py-3 font-pixel text-[11px] font-bold !text-black" style={{ background: '#80ed99', color: '#000', zIndex: 10 }}>REVANCHA</button>
             </div>
           </div>
         </div>
