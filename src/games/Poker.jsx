@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useCoins } from '../store.jsx'
 import { HANDS, compare, cpuKeepIds, evaluate, newDeck } from '../lib/poker.js'
 import { PixelCoin, Sym } from '../lib/symbols.jsx'
-import { ART } from '../lib/dealerArt.js'
+import DealerScene, { useBlink } from '../components/DealerScene.jsx'
 
 const PLACEHOLDER = Array.from({ length: 5 }, (_, i) => ({ id: `p${i}`, sym: 0 }))
 const MAX_BET = 20
@@ -16,59 +16,6 @@ const OUT = {
 const HAND_LABEL = {
   Nada: 'NADA', Par: '1 PAR', 'Doble Par': '2 PARES', Tercia: 'TERCIA',
   'Full House': 'FULL HOUSE', 'Póker': 'PÓKER', Quintilla: 'QUINTILLA',
-}
-
-/* ---------- Escena del crupier (capas pixel-art animadas) ---------- */
-const layer = 'pointer-events-none absolute inset-0 h-full w-full'
-const pix = { imageRendering: 'pixelated' }
-
-function DealerScene({ mood, blink, throwKey }) {
-  const eyes = mood === 'confident' ? ART.eyes.happy : mood === 'nervous' ? ART.eyes.wide : blink ? ART.eyes.closed : ART.eyes.open
-  const mouth = mood === 'confident' ? ART.mouth.smile : mood === 'nervous' ? ART.mouth.nervous : ART.mouth.neutral
-  return (
-    <div className="absolute inset-0 overflow-hidden bg-[#0b0628]">
-      <div className="absolute bottom-0 left-1/2 aspect-[120/112] w-full -translate-x-1/2">
-        <img src={ART.bg} alt="" draggable={false} className={layer} style={pix} />
-        <div className={`${layer} animate-breathe`}>
-          <img src={ART.body} alt="" draggable={false} className={layer} style={pix} />
-        </div>
-        <img src={ART.table} alt="" draggable={false} className={layer} style={pix} />
-
-        {/* manos enguantadas: lanzan cartas al repartir */}
-        <div key={`r${throwKey}`} className={`${layer} ${throwKey ? 'animate-throw-r' : ''}`}>
-          <img src={ART.handR} alt="" draggable={false} className={layer} style={pix} />
-        </div>
-        <div key={`l${throwKey}`} className={`${layer} ${throwKey ? 'animate-throw-l' : ''}`}>
-          <img src={ART.handL} alt="" draggable={false} className={layer} style={pix} />
-        </div>
-
-        {/* cabeza con expresiones */}
-        <div className={`${layer} animate-bob`}>
-          <img src={ART.head} alt="" draggable={false} className={layer} style={pix} />
-          <img src={eyes} alt="" draggable={false} className={layer} style={pix} />
-          <img src={mouth} alt="" draggable={false} className={layer} style={pix} />
-          {mood === 'nervous' && <img src={ART.sweat} alt="" draggable={false} className={`${layer} animate-sweat`} style={pix} />}
-        </div>
-
-        {/* cartas voladoras */}
-        {throwKey > 0 &&
-          [0, 1, 2, 3].map((i) => (
-            <span
-              key={`${throwKey}-${i}`}
-              className="animate-cardfly pointer-events-none absolute z-10 block aspect-[5/7] w-[5%] rounded-[2px] border border-black"
-              style={{
-                left: i % 2 ? '30%' : '64%',
-                top: '80%',
-                background: 'repeating-linear-gradient(45deg,#d6283f 0 2px,#a81d31 2px 4px)',
-                animationDelay: `${i * 90}ms`,
-                '--fx': `${(i % 2 ? 1 : -1) * (20 + i * 10)}px`,
-                '--fr': `${(i % 2 ? 1 : -1) * 160}deg`,
-              }}
-            />
-          ))}
-      </div>
-    </div>
-  )
 }
 
 /* ---------- Tabla de multiplicadores (con los sprites nuevos) ---------- */
@@ -159,27 +106,12 @@ export default function Poker({ onExit }) {
   const [sel, setSel] = useState(() => new Set())
   const [cpuRevealed, setCpuRevealed] = useState(false)
   const [result, setResult] = useState(null)
-  const [blink, setBlink] = useState(false)
+  const blink = useBlink()
   const [throwKey, setThrowKey] = useState(0)
   const timers = useRef([])
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms))
-
-  // El gato parpadea cada cierto tiempo
-  useEffect(() => {
-    let t
-    let t2
-    const loop = () => {
-      t = setTimeout(() => {
-        setBlink(true)
-        t2 = setTimeout(() => setBlink(false), 140)
-        loop()
-      }, 2200 + Math.random() * 2800)
-    }
-    loop()
-    return () => { clearTimeout(t); clearTimeout(t2) }
-  }, [])
 
   const dealt = phase !== 'bet' || !!result
   const maxBet = Math.min(MAX_BET, coins)
@@ -293,7 +225,7 @@ export default function Poker({ onExit }) {
           className="pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2 -rotate-6 text-center font-serif text-[34px] leading-none font-bold tracking-wider text-white/10 italic"
           aria-hidden="true"
         >
-          Arcade Póker
+          Póker Gato
         </span>
 
         {/* Monedas, apuesta y acción */}

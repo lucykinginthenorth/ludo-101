@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import Menu from './components/Menu.jsx'
-import Trampolines from './games/Trampolines.jsx'
-import Bombs from './games/Bombs.jsx'
 import Poker from './games/Poker.jsx'
+import Rps from './games/Rps.jsx'
+import Roulette from './games/Roulette.jsx'
 
-const SCREENS = { tramp: Trampolines, bombs: Bombs, poker: Poker }
+const SCREENS = { poker: Poker, ppt: Rps, ruleta: Roulette }
 
 export default function App() {
   const [screen, setScreen] = useState('menu')
+  const [lastSel, setLastSel] = useState(0)
   const Game = SCREENS[screen]
 
   return (
@@ -24,7 +25,11 @@ export default function App() {
         }}
       >
         <div key={screen} className="animate-screen-in flex min-h-0 flex-1 flex-col">
-          {Game ? <Game onExit={() => setScreen('menu')} /> : <Menu onPlay={setScreen} />}
+          {Game ? (
+            <Game onExit={() => setScreen('menu')} />
+          ) : (
+            <Menu initial={lastSel} onPlay={(id, i) => { setLastSel(i); setScreen(id) }} />
+          )}
         </div>
       </div>
     </div>

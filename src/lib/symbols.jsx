@@ -75,6 +75,36 @@ function cat() {
   return c
 }
 
+/* Perro rival (Ruleta Ludo): orejas caídas, mancha en el ojo y collar de picos */
+function dog() {
+  const c = canvas(S, S)
+  const fur = ['#f4e2c4', '#dcb98a', '#b88a56', '#8a6236']
+  const ear = ['#8a5a32', '#6a4024', '#4a2a16', '#33190c']
+  ellipse(c, 8, 8.4, 5.6, 5.4, fur)
+  // orejas caídas
+  poly(c, [[1.2, 4.6], [5.2, 3], [4.6, 10.6], [2.2, 11]], ear)
+  poly(c, [[14.8, 4.6], [10.8, 3], [11.4, 10.6], [13.8, 11]], ear)
+  // mancha en el ojo
+  ellipse(c, 10.4, 7.6, 2.3, 2.1, ['#a87444', '#8a5a32'])
+  // hocico
+  ellipse(c, 8, 11.2, 3.4, 2.3, ['#ffffff', '#fff3e2', '#e8d2b0'])
+  pxs(c, [[7, 9], [8, 9], [9, 9], [7, 10], [8, 10], [9, 10]], '#1a1030')
+  px(c, 7, 9, '#6a6a8a')
+  pxs(c, [[8, 11], [7, 12], [9, 12]], '#5a2a1a')
+  pxs(c, [[10, 12], [10, 13]], '#ff7a9a')
+  // ojos con ceja de rival
+  pxs(c, [[5, 7], [5, 8], [6, 7], [6, 8]], '#1a1030')
+  pxs(c, [[10, 7], [10, 8], [11, 7], [11, 8]], '#1a1030')
+  pxs(c, [[5, 7], [10, 7]], '#ffffff')
+  pxs(c, [[4, 5], [5, 5], [6, 6]], '#4a2a16')
+  pxs(c, [[12, 5], [11, 5], [10, 6]], '#4a2a16')
+  // collar con picos
+  rect(c, 4, 14, 8, 2, ['#5a5a76', '#2c2c3d'])
+  pxs(c, [[5, 13], [8, 13], [11, 13]], '#d6dcec')
+  outline(c)
+  return c
+}
+
 function crown() {
   const c = canvas(S, S)
   const g = ['#fff3a0', '#ffd23f', '#e8a500', '#a86e00']
@@ -121,6 +151,7 @@ function coin() {
 }
 
 export const SPRITES = [cloud(), acorn(), flower(), cat(), crown(), star()].map(toURI)
+export const DOG = toURI(dog())
 const COIN_URI = toURI(coin())
 
 const base = { imageRendering: 'pixelated', objectFit: 'contain' }

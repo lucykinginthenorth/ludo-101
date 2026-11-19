@@ -1,4 +1,4 @@
-// Genera los íconos de la PWA (PNG + SVG) a partir del sprite del gato con gorra.
+// Genera los íconos de la PWA (PNG + SVG) a partir de la cabeza del Gato Crupier.
 // Uso: node scripts/make-icons.mjs
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
@@ -10,17 +10,23 @@ globalThis.document = {
   createElement: () => ({ getContext: () => ({ fillRect() {}, set fillStyle(v) {} }), toDataURL: () => '' }),
 }
 
-const { canvas, outline } = await import('../src/lib/pixelEngine.js')
-const { head } = await import('../src/lib/trampArt.js')
+const { canvas } = await import('../src/lib/pixelEngine.js')
+const { buildHead, eyes, mouth } = await import('../src/lib/dealerArt.js')
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const outDir = path.join(root, 'public', 'icons')
 mkdirSync(outDir, { recursive: true })
 
-// Sprite de la cabeza del gato
-const cat = canvas(15, 14)
-head(cat, 7, 7)
-outline(cat)
+// Cabeza del Gato Crupier (visera verde, ojos abiertos, sonrisa) recortada a su contorno
+const full = buildHead()
+for (const l of [eyes('open'), mouth('smile')])
+  for (let y = 0; y < l.h; y++) for (let x = 0; x < l.w; x++) if (l.g[y][x]) full.g[y][x] = l.g[y][x]
+let x0 = full.w, y0 = full.h, x1 = 0, y1 = 0
+for (let y = 0; y < full.h; y++)
+  for (let x = 0; x < full.w; x++)
+    if (full.g[y][x]) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y) }
+const cat = canvas(x1 - x0 + 1, y1 - y0 + 1)
+for (let y = 0; y < cat.h; y++) for (let x = 0; x < cat.w; x++) cat.g[y][x] = full.g[y + y0][x + x0]
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 const lerp = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t))

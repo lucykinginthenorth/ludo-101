@@ -183,7 +183,7 @@ function buildHand() {
 }
 
 /* ---------- Cabeza del gato ---------- */
-function buildHead() {
+export function buildHead() {
   const c = canvas(W, H)
   const o = ['#ffc470', '#ff9f1c', '#d9680f', '#a8480a']
   poly(c, [[42, 38], [42.5, 18], [57, 32]], o)
@@ -215,7 +215,7 @@ function buildHead() {
 
 const DARK = '#1a1030'
 
-function eyes(kind) {
+export function eyes(kind) {
   const c = canvas(W, H)
   for (const ex of [53, 67]) {
     if (kind === 'open' || kind === 'wide') {
@@ -243,7 +243,7 @@ function eyes(kind) {
   return c
 }
 
-function mouth(kind) {
+export function mouth(kind) {
   const c = canvas(W, H)
   const col = '#4a2418'
   if (kind === 'neutral') {

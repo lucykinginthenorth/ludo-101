@@ -1,5 +1,5 @@
 /* Service worker mínimo: permite instalar la PWA y jugar sin conexión. */
-const CACHE = 'arcade-trio-v1'
+const CACHE = 'ludo101-v1'
 const CORE = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png']
 
 self.addEventListener('install', (e) => {

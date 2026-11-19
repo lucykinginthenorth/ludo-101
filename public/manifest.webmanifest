@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Arcade Trío — Gato Arcade Retro",
-  "short_name": "Arcade Trío",
-  "description": "Tres minijuegos retro con un gato aventurero: trampolines, bombas y póker de figuras.",
+  "name": "Ludo101 — Ludopatía para Dummies",
+  "short_name": "Ludo101",
+  "description": "Casino retro pixel-art con el Gato Crupier: Póker Gato, Piedra Papel o Tijera y Ruleta Ludo. Solo monedas de juego.",
   "lang": "es",
   "start_url": "/",
   "scope": "/",
