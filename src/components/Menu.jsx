@@ -4,6 +4,7 @@ import { useCoins } from '../store.jsx'
 import CoinPill from './CoinPill.jsx'
 import { RPS } from '../lib/rpsArt.js'
 import { GUN } from '../lib/gunArt.js'
+import { SPRITES } from '../lib/symbols.jsx'
 import { isMuted, setMuted, sfx } from '../lib/sfx.js'
 
 const SLOT = 112 // ancho de icono (96) + separación (16)
@@ -66,38 +67,49 @@ function CoverRoulette() {
 
 function CoverSlots() {
   return (
-    <svg viewBox="0 0 32 32" className="h-full w-full" style={px}>
-      <rect width="32" height="32" fill="#5b45d6" />
-      <rect x="4" y="5" width="22" height="4" fill="#ffd23f" />
-      <rect x="4" y="11" width="22" height="13" fill="#0b0b12" />
-      {[5, 12, 19].map((x) => <rect key={x} x={x} y="12" width="6" height="11" fill="#f4f4ff" />)}
-      <rect x="7" y="16" width="2" height="3" fill="#ff3d5a" /><rect x="14" y="16" width="2" height="3" fill="#ff3d5a" /><rect x="21" y="16" width="2" height="3" fill="#ff3d5a" />
-      <rect x="27" y="10" width="1" height="9" fill="#c9d0e0" /><rect x="26" y="7" width="3" height="3" fill="#ff3d5a" />
-      <rect x="4" y="26" width="22" height="3" fill="#3a2a9a" />
-    </svg>
+    <div className="relative h-full w-full bg-[#5b45d6]" style={{ backgroundImage: 'linear-gradient(90deg,#9a7dff,#5b45d6 50%,#3a2a9a)' }}>
+      <div className="absolute inset-x-[10%] top-[8%] h-[14%] border-2 border-black bg-[#ffd23f]" />
+      <div className="absolute inset-x-[10%] top-[26%] flex h-[40%] gap-[4%] border-2 border-black bg-[#0b0b12] p-[3%]">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="grid flex-1 place-items-center bg-[#DFF2FE]">
+            <img src={SPRITES[5]} alt="" className="h-[90%] w-[90%]" style={pixImg} />
+          </div>
+        ))}
+      </div>
+      <div className="absolute inset-x-[10%] top-[26%] h-[40%] border-y-0 bg-transparent"><span className="absolute inset-x-0 top-1/2 h-[2px] bg-[#ff3d5a]" /></div>
+      <div className="absolute right-[3%] top-[30%] h-[28%] w-[3%] bg-[#c9d0e0]" />
+      <div className="absolute right-[1%] top-[22%] h-[10%] w-[8%] rounded-full bg-[#ff3d5a]" />
+      <div className="absolute inset-x-[10%] bottom-[8%] h-[16%] bg-[#3a2a9a]" />
+      <div className="absolute bottom-[12%] left-1/2 h-[8%] w-[30%] -translate-x-1/2 bg-[#ffd23f]" />
+    </div>
   )
 }
 
 function Cover21() {
+  const face = { background: 'linear-gradient(160deg,#f4fbff,#DFF2FE 55%,#c6e4f7)' }
   return (
-    <svg viewBox="0 0 32 32" className="h-full w-full" style={px}>
-      <rect width="32" height="32" fill="#1f8f4e" />
-      <g transform="rotate(-12 12 17)"><rect x="4" y="7" width="13" height="19" fill="#fff" stroke="#1a1030" /><text x="10.5" y="20" fontSize="9" fontFamily="Silkscreen,monospace" textAnchor="middle" fill="#d6283f">A</text></g>
-      <g transform="rotate(10 21 16)"><rect x="14" y="6" width="13" height="19" fill="#fff" stroke="#1a1030" /><text x="20.5" y="19" fontSize="9" fontFamily="Silkscreen,monospace" textAnchor="middle" fill="#1a1030">K</text></g>
-    </svg>
+    <div className="relative h-full w-full bg-[#1f8f4e]" style={{ backgroundImage: 'radial-gradient(#00000018 1px, transparent 1.5px)', backgroundSize: '5px 5px' }}>
+      <div className="absolute top-[12%] left-[8%] grid aspect-[5/7] w-[46%] -rotate-12 place-items-center rounded-[5px] border-2 border-black" style={face}>
+        <img src={SPRITES[5]} alt="" className="h-[72%] w-[80%]" style={pixImg} />
+      </div>
+      <div className="absolute top-[8%] right-[8%] grid aspect-[5/7] w-[46%] rotate-[10deg] place-items-center rounded-[5px] border-2 border-black font-pixel text-[17px] font-bold text-[#1a1030]" style={face}>10</div>
+      <span className="absolute bottom-[4%] left-1/2 -translate-x-1/2 rounded-[3px] border-2 border-black bg-[#ffd23f] px-1.5 font-pixel text-[11px] leading-[15px] font-bold text-black">21</span>
+    </div>
   )
 }
 
 function CoverWitch() {
+  const R = [
+    [0,0,32,32,'#1a1030'],
+    [14,3,4,2,'#7b2cbf'],[13,5,6,2,'#7b2cbf'],[12,7,7,2,'#9d4edd'],[11,9,9,2,'#7b2cbf'],[10,11,11,2,'#7b2cbf'],
+    [9,13,13,2,'#7b2cbf'],[8,15,15,2,'#7b2cbf'],[8,17,15,2,'#ffd23f'],[8,19,15,2,'#5a189a'],
+    [3,21,25,4,'#3c096c'],[3,21,25,2,'#5a189a'],
+    [11,27,2,2,'#ffe66d'],[19,27,2,2,'#ffe66d'],
+    [25,5,2,2,'#fff3a0'],[4,8,2,2,'#fff3a0'],[27,15,2,2,'#fff3a0'],[5,16,2,2,'#fff3a0'],
+  ]
   return (
-    <svg viewBox="0 0 32 32" className="h-full w-full" style={px}>
-      <rect width="32" height="32" fill="#2b1d5c" />
-      <circle cx="24" cy="8" r="4" fill="#fff3a0" />
-      <polygon points="16,3 9,19 23,19" fill="#7b2cbf" />
-      <rect x="5" y="18" width="22" height="3" fill="#5a189a" />
-      <rect x="11" y="15" width="10" height="2" fill="#ffd23f" />
-      <rect x="11" y="21" width="10" height="7" fill="#80ed99" />
-      <rect x="13" y="23" width="2" height="2" fill="#1a1030" /><rect x="17" y="23" width="2" height="2" fill="#1a1030" />
+    <svg viewBox="0 0 32 32" className="h-full w-full" style={px} shapeRendering="crispEdges">
+      {R.map(([x,y,w,h,c],i)=><rect key={i} x={x} y={y} width={w} height={h} fill={c} />)}
     </svg>
   )
 }
@@ -113,7 +125,7 @@ function CoverWatergun() {
 
 const COVERS = {
   poker: CoverPoker, ppt: CoverRps, ruleta: CoverRoulette,
-  slots: CoverSlots, veintiuno: Cover21, brujita: CoverWitch, watergun: CoverWatergun,
+  slots: CoverSlots, blackjack: Cover21, brujita: CoverWitch, watergun: CoverWatergun,
 }
 
 function Lock() {

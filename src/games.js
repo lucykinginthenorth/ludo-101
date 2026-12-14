@@ -24,7 +24,22 @@ export const GAMES = [
     record: 'MEJOR PREMIO',
     desc: 'Duelo por turnos contra el gato con una pistola de agua: 3 vidas, cargas reales o vacías y 4 objetos. Ganas 20–50 monedas; si pierdes, −20.',
   },
-  { id: 'slots', name: 'Slots', locked: true, desc: 'Tres rodillos, una palanca y el gato vigilando. Muy pronto.' },
-  { id: 'veintiuno', name: '21', locked: true, desc: 'Pídele cartas al crupier sin pasarte de 21. Muy pronto.' },
-  { id: 'brujita', name: 'La Brujita', locked: true, desc: 'Un juego de cartas con una bruja traicionera. Muy pronto.' },
+  {
+    id: 'blackjack',
+    name: '21 Gato',
+    record: 'MEJOR GANANCIA',
+    desc: 'Pide cartas sin pasarte de 21 y vence al Gato. La Estrella vale 11 o 1. Gana 2x; con 21 natural, 2.5x.',
+  },
+  {
+    id: 'slots',
+    name: 'Tragamonedas Gato',
+    record: 'MEJOR PREMIO',
+    desc: 'Tira la palanca y alinea símbolos en tres rodillos. Tres Estrellas pagan 50x. Apuesta 5, 10, 25 o 50.',
+  },
+  {
+    id: 'brujita',
+    name: 'La Brujita',
+    record: 'MEJOR GANANCIA',
+    desc: 'Una carta cada uno: quédate o cambia a ciegas con el Gato. Quien termine con La Brujita pierde. Gana 2x; pasarle la Brujita al Gato paga 3x.',
+  },
 ]

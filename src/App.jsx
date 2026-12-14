@@ -4,8 +4,11 @@ import Poker from './games/Poker.jsx'
 import Rps from './games/Rps.jsx'
 import Roulette from './games/Roulette.jsx'
 import Watergun from './games/Watergun.jsx'
+import Blackjack from './games/Blackjack.jsx'
+import Slots from './games/Slots.jsx'
+import Brujita from './games/Brujita.jsx'
 
-const SCREENS = { poker: Poker, ppt: Rps, ruleta: Roulette, watergun: Watergun }
+const SCREENS = { poker: Poker, ppt: Rps, ruleta: Roulette, watergun: Watergun, blackjack: Blackjack, slots: Slots, brujita: Brujita }
 
 export default function App() {
   const [screen, setScreen] = useState('menu')
